@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 444" width="920" height="444" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Overview: the repo is three standalone scripts. 5.py serves four Streamlit pages from random demo data, ModernEVAnalytics.py saves a 7-panel PNG from 168 synthetic hourly points, and RL/RL.py runs a DDPG agent over the same kind of data before saving a 3-panel PNG.">
+  <title>Overview of the three scripts</title>
+  <desc>Three lanes, one per script. Each lane goes from data generated inside the script to what the script produces: Streamlit pages in the browser, or a PNG file. Only the Streamlit lane touches an external service, the Mapbox basemap style.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="443" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- group panel: the three scripts, one lane each -->
+  <rect x="16" y="28" width="540" height="360" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <line x1="16" y1="148" x2="556" y2="148" stroke="#e1e0d9"/>
+  <line x1="16" y1="268" x2="556" y2="268" stroke="#e1e0d9"/>
+  <text x="28" y="50" font-size="12" fill="#898781">5.py - Streamlit app</text>
+  <text x="28" y="170" font-size="12" fill="#898781">ModernEVAnalytics.py - dashboard script</text>
+  <text x="28" y="290" font-size="12" fill="#898781">RL/RL.py - dashboard script with a DDPG agent in the loop</text>
+
+  <!-- lane 1: 5.py -->
+  <rect x="28" y="64" width="140" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="98" y="92" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Session data</text>
+  <text x="98" y="111" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">EVChargePulse</text>
+
+  <rect x="400" y="64" width="140" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="470" y="92" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">4 pages</text>
+  <text x="470" y="111" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">main()</text>
+
+  <rect x="616" y="64" width="140" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="686" y="92" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Browser</text>
+  <text x="686" y="111" text-anchor="middle" font-size="12" fill="#52514e">Streamlit UI</text>
+
+  <rect x="780" y="64" width="120" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="840" y="92" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Mapbox</text>
+  <text x="840" y="111" text-anchor="middle" font-size="12" fill="#52514e">basemap style</text>
+
+  <line x1="168" y1="96" x2="400" y2="96" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="284" y="86" text-anchor="middle" font-size="12" fill="#52514e">stations, community data</text>
+
+  <line x1="540" y1="96" x2="616" y2="96" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="586" y="86" text-anchor="middle" font-size="12" fill="#52514e">draws</text>
+
+  <polyline points="686,64 686,44 840,44 840,64" fill="none" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="763" y="38" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">map_style</text>
+
+  <!-- lane 2: ModernEVAnalytics.py -->
+  <rect x="28" y="184" width="140" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="98" y="212" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Sample data</text>
+  <text x="98" y="231" text-anchor="middle" font-size="12" fill="#52514e">168 hourly points</text>
+
+  <rect x="400" y="184" width="140" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="470" y="212" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">7-panel figure</text>
+  <text x="470" y="231" text-anchor="middle" font-size="12" fill="#52514e">matplotlib</text>
+
+  <rect x="616" y="184" width="284" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="758" y="212" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">PNG, 200 dpi</text>
+  <text x="758" y="231" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">ev_analytics_dashboard.png</text>
+
+  <line x1="168" y1="216" x2="400" y2="216" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="284" y="206" text-anchor="middle" font-size="12" fill="#52514e">charging_data, battery_data</text>
+
+  <line x1="540" y1="216" x2="616" y2="216" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="586" y="206" text-anchor="middle" font-size="12" fill="#52514e">savefig</text>
+
+  <!-- lane 3: RL/RL.py -->
+  <rect x="28" y="304" width="140" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="98" y="332" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Sample data</text>
+  <text x="98" y="351" text-anchor="middle" font-size="12" fill="#52514e">168 hourly points</text>
+
+  <rect x="214" y="304" width="140" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="284" y="332" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">DDPG agent</text>
+  <text x="284" y="351" text-anchor="middle" font-size="12" fill="#52514e">scales each load</text>
+
+  <rect x="400" y="304" width="140" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="470" y="332" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">3-panel figure</text>
+  <text x="470" y="351" text-anchor="middle" font-size="12" fill="#52514e">matplotlib</text>
+
+  <rect x="616" y="304" width="284" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="758" y="332" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">PNG, 300 dpi</text>
+  <text x="758" y="351" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">ev_analytics_dashboard_optimized.png</text>
+
+  <line x1="168" y1="336" x2="214" y2="336" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="191" y="326" text-anchor="middle" font-size="12" fill="#52514e">data</text>
+
+  <line x1="354" y1="336" x2="400" y2="336" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="377" y="326" text-anchor="middle" font-size="12" fill="#52514e">loads</text>
+
+  <line x1="540" y1="336" x2="616" y2="336" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="586" y="326" text-anchor="middle" font-size="12" fill="#52514e">savefig</text>
+
+  <!-- legend: the box kinds that repeat -->
+  <rect x="28" y="408" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="50" y="420" font-size="12" fill="#52514e">core logic</text>
+  <rect x="134" y="408" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="156" y="420" font-size="12" fill="#52514e">external service</text>
+</svg>

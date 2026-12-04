@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" width="920" height="360" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="How RL/RL.py trains before it plots: each hourly point becomes a state, the actor picks an action a, the load is scaled by 1 + a and scored, the transition goes into the replay buffer, and a DDPG update on a batch of 64 changes the actor before the next point.">
+  <title>The per-point loop in RL/RL.py</title>
+  <desc>Six boxes in a loop. Top row, left to right: hourly point, actor network, optimized load. Bottom row, right to left: reward, replay buffer, DDPG update. An arrow goes from the DDPG update back up to the actor network.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="359" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- group panel: one pass of the loop -->
+  <rect x="20" y="24" width="880" height="280" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="36" y="46" font-size="12" fill="#898781">RL/RL.py - optimize_and_plot(), one pass per hourly point</text>
+
+  <!-- top row: from one data point to the load that gets plotted -->
+  <rect x="40" y="64" width="232" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="156" y="92" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Hourly point</text>
+  <text x="156" y="111" text-anchor="middle" font-size="12" fill="#52514e">1 of 168 synthetic samples</text>
+
+  <rect x="344" y="64" width="232" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="460" y="92" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Actor network</text>
+  <text x="460" y="111" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">select_action()</text>
+
+  <rect x="648" y="64" width="232" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="764" y="92" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Optimized load</text>
+  <text x="764" y="111" text-anchor="middle" font-size="12" fill="#52514e">load * (1 + a), a in [-1, 1]</text>
+
+  <!-- bottom row: what the agent learns from, right to left -->
+  <rect x="648" y="216" width="232" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="764" y="244" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Reward</text>
+  <text x="764" y="263" text-anchor="middle" font-size="12" fill="#52514e">eff/100 * ren - abs(change)/100</text>
+
+  <rect x="344" y="216" width="232" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="460" y="244" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Replay buffer</text>
+  <text x="460" y="263" text-anchor="middle" font-size="12" fill="#52514e">deque, up to 1,000,000</text>
+
+  <rect x="40" y="216" width="232" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="156" y="244" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">DDPG update</text>
+  <text x="156" y="263" text-anchor="middle" font-size="12" fill="#52514e">actor + critic step on 64</text>
+
+  <!-- arrows -->
+  <line x1="272" y1="96" x2="344" y2="96" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="308" y="86" text-anchor="middle" font-size="12" fill="#52514e">state</text>
+
+  <line x1="576" y1="96" x2="648" y2="96" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="612" y="86" text-anchor="middle" font-size="12" fill="#52514e">action a</text>
+
+  <line x1="764" y1="128" x2="764" y2="216" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="774" y="176" font-size="12" fill="#52514e">scored</text>
+
+  <line x1="648" y1="248" x2="576" y2="248" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="612" y="238" text-anchor="middle" font-size="12" fill="#52514e">transition</text>
+
+  <line x1="344" y1="248" x2="272" y2="248" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="308" y="238" text-anchor="middle" font-size="12" fill="#52514e">batch</text>
+
+  <polyline points="156,216 156,172 460,172 460,128" fill="none" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="308" y="162" text-anchor="middle" font-size="12" fill="#52514e">new weights</text>
+
+  <!-- legend: the box kinds that repeat -->
+  <rect x="36" y="324" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="58" y="336" font-size="12" fill="#52514e">core logic</text>
+  <rect x="142" y="324" width="14" height="14" rx="3" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="164" y="336" font-size="12" fill="#52514e">stored data</text>
+</svg>
